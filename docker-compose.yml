@@ -1,0 +1,49 @@
+services:
+  api: 
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+
+    networks:
+      - bot_network
+      - client_network
+      - bdd_network
+
+  discord-bot:
+    build:
+      context: ./discord-bot
+      dockerfile: Dockerfile
+
+    networks:
+      - bot_network
+
+  client-web:
+    build:
+      context: ./client-web
+      dockerfile: Dockerfile
+
+    networks:
+      - client_network
+
+  bdd:
+    image: mysql:latest
+    volumes:
+      - bdd_vol:./bdd_volume
+
+    networks:
+      - bdd_network
+
+volumes:
+  bdd_vol:
+    driver: local
+
+networks:
+  bdd_network:
+    driver: bridge
+  
+  client_network: 
+    driver: bridge
+
+  bot_network: 
+    driver: bridge
+  
