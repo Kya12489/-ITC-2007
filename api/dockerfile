@@ -1,0 +1,15 @@
+FROM php:8.6-cli
+
+WORKDIR /app
+
+# Installer Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Copier les fichiers du projet
+COPY . .
+
+# Installer les dépendances
+RUN composer install
+
+# Démarrer le serveur Symfony
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]

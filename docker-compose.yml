@@ -1,9 +1,11 @@
+
 services:
-  api: 
+  api:
     build:
       context: ./api
       dockerfile: Dockerfile
-
+    ports:
+      - "8000:8000"
     networks:
       - bot_network
       - client_network
@@ -13,7 +15,6 @@ services:
     build:
       context: ./discord-bot
       dockerfile: Dockerfile
-
     networks:
       - bot_network
 
@@ -21,15 +22,18 @@ services:
     build:
       context: ./client-web
       dockerfile: Dockerfile
-
+    ports:
+      - "3000:80"
     networks:
       - client_network
 
   bdd:
-    image: mysql:latest
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: app
     volumes:
-      - bdd_vol:./bdd_volume
-
+      - bdd_vol:/var/lib/mysql
     networks:
       - bdd_network
 
@@ -40,10 +44,9 @@ volumes:
 networks:
   bdd_network:
     driver: bridge
-  
-  client_network: 
+
+  client_network:
     driver: bridge
 
-  bot_network: 
+  bot_network:
     driver: bridge
-  
